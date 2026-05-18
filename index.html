@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrotech Derivative Dashboard: Mushroom Mycelium Growth</title>
+    <!-- Tailwind CSS for Modern UI -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-emerald-800 text-white py-6 px-8 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold tracking-widest uppercase text-emerald-300">SFA: Agrotech Portfolio Piece</span>
+                <h1 class="text-3xl font-bold">Application of Derivatives in Mushroom Mycelium Growth Rate</h1>
+            </div>
+            <div class="bg-emerald-700 px-4 py-2 rounded-lg text-sm border border-emerald-600">
+                Context: <strong>Malaysian Grey Oyster Mushroom (Cendawan Tiram Kelabu)</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Problem Statement & Mathematical Formulas -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Box -->
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200">
+                <h2 class="text-xl font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                    🌱 The Bioscience Problem
+                </h2>
+                <p class="text-sm leading-relaxed text-slate-600 mb-4">
+                    In Malaysia, <em>Pleurotus sajor-caju</em> (Grey Oyster Mushroom) is cultivated using vertical polypropylene plastic bags packed with rubber wood sawdust (<em>habuk kayu getah</em>). Maximizing throughput requires understanding the exact <strong>instantaneous growth rate</strong> to identify structural delays or peak metabolic phases. 
+                </p>
+                <p class="text-xs text-slate-500 bg-slate-100 p-2 rounded border-l-4 border-emerald-600">
+                    <strong>Realistic Data Reference:</strong> Parameter frameworks adapted from the <em>Malaysian Agricultural Research and Development Institute (MARDI) Cultivation Manual</em> and localized growth data benchmarks via the <em>Department of Agriculture (DOA) Malaysia</em>.
+                </p>
+            </div>
+
+            <!-- Mathematical Formulas Box -->
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200">
+                <h2 class="text-xl font-bold text-emerald-900 mb-3">🧮 Mathematical Modeling</h2>
+                
+                <div class="mb-4">
+                    <span class="text-xs font-semibold uppercase text-slate-400 block mb-1">Population Model (Logistic Curve)</span>
+                    <div class="bg-slate-900 text-emerald-400 font-mono text-center py-3 px-2 rounded-xl text-sm shadow-inner">
+                        f(x) = L / (1 + e<sup>-k(x - x₀)</sup>)
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Where <strong>L = 15 cm</strong> (max bag length), <strong>x₀ = 10</strong> (midpoint days), <strong>k = 0.3</strong> (growth constant).</p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold uppercase text-slate-400 block mb-1">First Derivative (Rate of Change)</span>
+                    <div class="bg-slate-900 text-amber-400 font-mono text-center py-3 px-2 rounded-xl text-sm shadow-inner">
+                        f'(x) = k · f(x) · (1 - f(x)/L)
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Calculates the precise velocity of mycelial front movement in <strong>cm/day</strong> at day <em>x</em>.</p>
+                </div>
+            </div>
+
+            <!-- Visual Instructions Callout -->
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start gap-3">
+                <span class="text-xl">💡</span>
+                <div>
+                    <h4 class="font-semibold text-amber-950 text-sm">Interactive Feature</h4>
+                    <p class="text-xs text-amber-900 leading-normal">
+                        Click on any node or specific day along the timeline on the chart to execute the derivative calculus calculation instantly!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Interactive Graphic & Real-Time Derivative Analytics -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Chart Container -->
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-200 flex-grow">
+                <h3 class="text-lg font-bold text-slate-800 mb-2">Mycelium Bag Colonization Curve</h3>
+                <p class="text-xs text-slate-400 mb-4">X-Axis: Time (Days) | Y-Axis: Colonization Length (cm)</p>
+                <div class="relative w-full h-72 md:h-96">
+                    <canvas id="myceliumChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Dynamic Output Calculation Panel -->
+            <div id="calcPanel" class="bg-linear-to-br from-slate-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg border border-slate-700 transition-all duration-300 transform">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
+                    <h3 class="font-semibold text-emerald-400 tracking-wide uppercase text-xs">Calculated Derivative Output</h3>
+                    <span id="selectedDayBadge" class="bg-emerald-500/20 text-emerald-300 font-bold px-3 py-1 text-xs rounded-full border border-emerald-500/30">Day 10 (Default Init)</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">Colonization Length f(x)</span>
+                        <div class="text-2xl font-bold tracking-tight"><span id="fxValue" class="text-white">7.50</span> <span class="text-xs font-normal text-slate-400">cm</span></div>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">Instantaneous Growth Rate f'(x)</span>
+                        <div class="text-2xl font-bold tracking-tight"><span id="fPrimeValue" class="text-amber-400">1.13</span> <span class="text-xs font-normal text-slate-400">cm / day</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/50">
+                    <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-1">Agrotech Real-World Interpretation</span>
+                    <p id="laymanExplanation" class="text-sm text-slate-300 leading-relaxed font-sans">
+                        Loading localized point analysis...
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 text-center py-4 border-t border-slate-800 text-xs mt-auto">
+        Designed for Agrotechnological Calculus Demonstrations &copy; 2026. Built with Chart.js framework.
+    </footer>
+
+    <!-- JavaScript Core Functionality -->
+    <script>
+        // Constants matching typical MARDI/DOA Malaysian grey oyster biological profiles
+        const L = 15;    // Max bag space (cm)
+        const x0 = 10;   // Inflection day point
+        const k = 0.3;   // Growth speed coefficient
+
+        // Generate mathematical arrays for graph lines 
+        const days = Array.from({length: 26}, (_, i) => i);
+        
+        function calculateFx(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        function calculateFPrime(x) {
+            const fx = calculateFx(x);
+            return k * fx * (1 - (fx / L));
+        }
+
+        const fxData = days.map(d => calculateFx(d).toFixed(2));
+
+        // Interactive responses tailored to the physiology of Malaysian mushroom cultivation
+        function getExplanation(day, fx, fPrime) {
+            if (day <= 4) {
+                return `🔴 Lag Phase (Days 0-4): The mycelium is adjusting to the environmental shifts within the rubber sawdust substrate. Growth velocity is low (${fPrime} cm/day) because cells are synthesizing intracellular enzymes to degrade complex structural lignin.`;
+            } else if (day > 4 && day <= 14) {
+                return `⚡ Exponential Phase (Days 5-14): Peak performance! The mycelial network is running rapidly through the bag channels. At this stage, ambient temperature stability (~28°C) is key as metabolic respiration peaks near ${fPrime} cm/day. The derivative proves this is the most mathematically efficient growth window.`;
+            } else if (day > 14 && day <= 20) {
+                return `🟡 Deceleration Phase (Days 15-20): The substrate bag is filling up. Growth speed naturally drops back down to ${fPrime} cm/day because available spatial oxygen drops and nutritional depletion approaches inside the tight packing block.`;
+            } else {
+                return `🏁 Stationary Phase (Days 21-25): The bag is almost completely consolidated (~${fx} cm). The growth rate crawls towards zero. Agrotech decision: It is time to move these bags out from the incubation house into the cropping house to induce immediate pinning!`;
+            }
+        }
+
+        // DOM Element targets
+        const elSelectedDayBadge = document.getElementById('selectedDayBadge');
+        const elFxValue = document.getElementById('fxValue');
+        const elFPrimeValue = document.getElementById('fPrimeValue');
+        const elLaymanExplanation = document.getElementById('laymanExplanation');
+        const elCalcPanel = document.getElementById('calcPanel');
+
+        // Function updating output cards smoothly
+        function updateDashboardMetrics(day) {
+            const fx = calculateFx(day);
+            const fPrime = calculateFPrime(day);
+
+            elSelectedDayBadge.innerText = `Selected Profile: Day ${day}`;
+            elFxValue.innerText = fx.toFixed(2);
+            elFPrimeValue.innerText = fPrime.toFixed(3);
+            elLaymanExplanation.innerHTML = getExplanation(day, fx.toFixed(2), fPrime.toFixed(3));
+            
+            // Subtle flash animation effect to verify interaction changed values
+            elCalcPanel.classList.remove('ring-2', 'ring-emerald-400');
+            void elCalcPanel.offsetWidth; // Trigger reflow
+            elCalcPanel.classList.add('ring-2', 'ring-emerald-400');
+            setTimeout(() => elCalcPanel.classList.remove('ring-2', 'ring-emerald-400'), 400);
+        }
+
+        // Initialize view with peak inflection metrics
+        updateDashboardMetrics(10);
+
+        // Chart.js Configuration
+        const ctx = document.getElementById('myceliumChart').getContext('2d');
+        const myceliumChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'Mycelium Extension f(x) (cm)',
+                    data: fxData,
+                    borderColor: '#10b981',
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#047857',
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Length: ${context.parsed.y} cm`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { 
+                        title: { display: true, text: 'Incubation Time (Days)', font: { weight: 'bold' } },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    y: { 
+                        title: { display: true, text: 'Colonized Length (cm)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 16,
+                        grid: { color: '#f1f5f9' }
+                    }
+                },
+                // Trigger action when users click on the canvas data structure
+                onClick: (e, elements) => {
+                    const canvasPosition = Chart.helpers.getRelativePosition(e, myceliumChart);
+                    const dataX = myceliumChart.scales.x.getValueForPixel(canvasPosition.x);
+                    
+                    if (dataX >= 0 && dataX <= 25) {
+                        const targetDay = Math.round(dataX);
+                        updateDashboardMetrics(targetDay);
+                    }
+                },
+                animation: {
+                    duration: 1800,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    </script>
+</body>
+</html>
